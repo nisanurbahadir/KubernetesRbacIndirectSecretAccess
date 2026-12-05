@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: secret-reader-real
+  namespace: rbac-lab
+spec:
+  serviceAccountName: pod-creator
+  containers:
+  - name: reader
+    image: busybox:1.36
+    command: ["sh", "-c", "sleep 3600"]
+    volumeMounts:
+    - name: secret-volume
+      mountPath: /mnt/secret
+      readOnly: true
+  volumes:
+  - name: secret-volume
+    secret:
+      secretName: lab-secret
